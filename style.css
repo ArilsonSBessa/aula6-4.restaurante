@@ -1,0 +1,87 @@
+/* =====================================================================
+   O Bootstrap cuida da estrutura, do grid e da navbar.
+   Este arquivo cuida da IDENTIDADE do Sabor Caseiro: cores e detalhes.
+   Ele é ligado DEPOIS do Bootstrap, para vencer as disputas de mesma
+   especificidade (cascata).
+   ===================================================================== */
+
+/* ===== Variáveis: a paleta do restaurante ===== */
+:root {
+    --cor-primaria: #9a3412;
+    --cor-fundo: #fff7ed;
+    /* ERRO 5 corrigido: --cor-destaque agora está declarada.
+       #c2410c tem contraste de 4,9 : 1 sobre o fundo creme (o mínimo é 4,5) */
+    --cor-destaque: #c2410c;
+    --cor-branca: #ffffff;
+    --cor-texto: #333333;
+}
+
+/* ===== Base ===== */
+body {
+    /* ERRO 2 corrigido: faltava o ; depois de sans-serif,
+       e o background-color da linha de baixo era ignorado */
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+/* ERRO 1 corrigido: a propriedade é color (inglês americano), não colour */
+h1,
+h2,
+.card-title {
+    color: var(--cor-primaria);
+    font-weight: 700;
+}
+
+main a {
+    color: var(--cor-primaria);
+}
+
+/* ===== Cabeçalho ===== */
+/* ERRO 3 corrigido: o cabeçalho é a tag <header>, sem ponto.
+   .header procurava um elemento com class="header", que não existe */
+header,
+.navbar {
+    background-color: var(--cor-primaria);
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+/* A navbar-dark deixa os links semitransparentes: aqui eles ficam brancos */
+.navbar .nav-link {
+    color: var(--cor-branca);
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: var(--cor-branca);
+    text-decoration: underline;
+}
+
+/* ===== Cardápio ===== */
+#cardapio p {
+    color: var(--cor-texto);
+}
+
+/* ERRO 4 corrigido: .prato-do-dia (0-1-0) perdia para #cardapio p (1-0-1).
+   Com o ID na frente, o placar vira 1-1-0 e vence */
+#cardapio .prato-do-dia {
+    color: var(--cor-destaque);
+    font-weight: 700;
+}
+
+/* ===== Cartões do cardápio (a borda de 2px do layout antigo) ===== */
+.card {
+    --bs-card-border-width: 2px;
+    --bs-card-border-color: var(--cor-primaria);
+    --bs-card-border-radius: 8px;
+}
+
+/* ===== Rodapé ===== */
+footer {
+    background-color: var(--cor-primaria);
+    color: var(--cor-branca);
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Sabor Caseiro</title>
+
+    <!-- PROBLEMA 1 corrigido: o Bootstrap vem PRIMEIRO... -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+
+    <!-- ...e o style.css DEPOIS, para as cores do restaurante vencerem -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#inicio">Sabor Caseiro</a>
+
+                <!-- PROBLEMA 3 corrigido: data-bs-target="#menu-restaurante" bate com o id do menu -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menu-restaurante" aria-controls="menu-restaurante"
+                    aria-expanded="false" aria-label="Abrir o menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menu-restaurante">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#cardapio">Cardápio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="inicio" class="py-5">
+            <div class="container">
+                <h1 class="mb-3">Comida caseira feita com carinho!</h1>
+
+                <p class="lead mb-0">
+                    Venha experimentar refeições deliciosas,
+                    preparadas com ingredientes frescos e muito sabor.
+                </p>
+            </div>
+        </section>
+
+        <section id="cardapio" class="py-5">
+            <div class="container">
+                <h2 class="mb-3">Nosso Cardápio</h2>
+
+                <!-- Atividade 4 (Aula 6): o prato do dia, estilizado pela classe .prato-do-dia -->
+                <p class="prato-do-dia mb-4">Prato do dia: Feijoada completa</p>
+
+                <!-- PROBLEMA 4 corrigido: as colunas agora estão dentro de uma row -->
+                <!-- PROBLEMA 5 corrigido: col-lg-3 (4 x 3 = 12) no lugar de col-md-4 (4 x 4 = 16) -->
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <article class="card h-100">
+                            <div class="card-body">
+                                <h3 class="card-title h5">Feijoada completa</h3>
+                                <p class="card-text">Arroz, feijão, bife acebolado e batata frita.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <article class="card h-100">
+                            <div class="card-body">
+                                <h3 class="card-title h5">Frango grelhado</h3>
+                                <p class="card-text">Frango grelhado com salada e legumes.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <article class="card h-100">
+                            <div class="card-body">
+                                <h3 class="card-title h5">Lasanha à bolonhesa</h3>
+                                <p class="card-text">Lasanha à bolonhesa.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <article class="card h-100">
+                            <div class="card-body">
+                                <h3 class="card-title h5">Feijão tropeiro</h3>
+                                <p class="card-text">Feijão com farinha, linguiça, torresmo, ovo e couve.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <article class="card h-100">
+                            <div class="card-body">
+                                <h3 class="card-title h5">Frango com quiabo</h3>
+                                <p class="card-text">O clássico mineiro, servido com angu e arroz.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <article class="card h-100">
+                            <div class="card-body">
+                                <h3 class="card-title h5">Tutu de feijão</h3>
+                                <p class="card-text">Tutu cremoso com linguiça, couve e torresmo.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <article class="card h-100">
+                            <div class="card-body">
+                                <h3 class="card-title h5">Doce de leite</h3>
+                                <p class="card-text">Doce de leite caseiro, para fechar a refeição.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="py-5">
+            <div class="container">
+                <h2 class="mb-3">Entre em contato</h2>
+
+                <p class="mb-1">Telefone: <a href="tel:+5531999999999">(31) 99999-9999</a></p>
+                <p class="mb-1">E-mail: <a href="mailto:contato@saborcaseiro.com.br">contato@saborcaseiro.com.br</a></p>
+                <p class="mb-0">Endereço: Rua das Flores, 100 - Centro</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-0">&copy; Restaurante Sabor Caseiro</p>
+        </div>
+    </footer>
+
+    <!-- PROBLEMA 2 corrigido: o JavaScript do Bootstrap, que abre e fecha o menu de celular -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <!-- Nosso JavaScript: por último, depois do Bootstrap -->
+    <script src="script.js"></script>
+</body>
+</html>
